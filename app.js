@@ -236,8 +236,9 @@
   }
 
   function acknowledgeSeen() {
+    // 지시 탭에 실제로 띄운 1회 질문 답변만 확인 표시한다.
     var ids = state.feed.filter(function (item) {
-      return item.status === "done" && !item.acked;
+      return item.max_turns === 1 && item.status === "done" && !item.acked;
     }).map(function (item) { return item.id; });
     if (!ids.length) return;
     api("/api/muse-chat/ack", { method: "POST", body: { ids: ids } }).then(function () {
