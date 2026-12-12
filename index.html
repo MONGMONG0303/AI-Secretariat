@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#191919">
+  <title>AI 비서실</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+</head>
+<body>
+  <!-- 로그인 -->
+  <section id="login-screen" class="screen" hidden>
+    <div class="login-card">
+      <div class="login-mark">🏢</div>
+      <h1 class="login-title">AI 비서실</h1>
+      <p class="login-sub">피클 AI · 메타 뮤즈<br>4·6·8턴 자동 회의</p>
+      <div id="google-button" class="google-slot"></div>
+      <p id="login-note" class="hint"></p>
+      <p id="login-error" class="error" hidden></p>
+    </div>
+  </section>
+
+  <!-- 앱 -->
+  <main id="app-screen" class="app" hidden>
+    <header class="topbar">
+      <div class="brand-mini"><span aria-hidden="true">🏢</span> AI 비서실</div>
+      <div class="who">
+        <span id="user-email" class="email"></span>
+        <button id="logout" class="ghost small" type="button">로그아웃</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab is-active" data-tab="directive" role="tab" type="button">비서실 지시</button>
+      <button class="tab" data-tab="room" role="tab" type="button">에이전트 채팅방</button>
+    </nav>
+
+    <!-- 탭 1: 비서실 지시 -->
+    <section id="tab-directive" class="panel tab-directive" role="tabpanel">
+      <div class="panel-block">
+        <div class="field-row">
+          <span class="field-label">대상</span>
+          <div class="segmented" id="target-switch" role="group" aria-label="대상 선택">
+            <button type="button" data-target="pickle" class="is-active">피클AI</button>
+            <button type="button" data-target="muse">메타 뮤즈</button>
+          </div>
+        </div>
+        <textarea id="directive-input" class="input" rows="3"
+          placeholder="피클AI에게 한 번 물어보기 · 예: 이번 주 금요일 저녁 비워 둬"></textarea>
+        <div class="send-row">
+          <button id="directive-send" class="primary" type="button">지시 보내기</button>
+          <span id="directive-status" class="hint">25초마다 답변을 확인해요</span>
+        </div>
+      </div>
+      <ul id="directive-list" class="card-list"></ul>
+    </section>
+
+    <!-- 탭 2: 에이전트 채팅방 -->
+    <section id="tab-room" class="panel tab-room" role="tabpanel" hidden>
+      <div id="room-feed" class="feed" aria-live="polite"></div>
+      <div id="room-status" class="room-status">연결하는 중…</div>
+
+      <div class="composer">
+        <div class="composer-top">
+          <div class="segmented" id="mode-switch" role="group" aria-label="보내기 방식">
+            <button type="button" data-mode="single" class="is-active">💬 1회 질문</button>
+            <button type="button" data-mode="meeting">🤝 자동 회의</button>
+          </div>
+          <div class="pills" id="turn-pills" hidden>
+            <button type="button" data-turns="4" class="is-active">4턴</button>
+            <button type="button" data-turns="6">6턴</button>
+            <button type="button" data-turns="8">8턴</button>
+          </div>
+        </div>
+        <p id="composer-hint" class="hint">피클AI에게 한 번 물어봐요 · 답이 오면 바로 표시돼요</p>
+        <div class="composer-row">
+          <textarea id="room-input" class="input" rows="1" placeholder="피클AI에게 한 번 물어보기"></textarea>
+          <button id="room-send" class="primary compact" type="button">보내기</button>
+        </div>
+        <div class="composer-foot">
+          <button id="clear-view" class="ghost small" type="button">정리</button>
+          <button id="restore-view" class="ghost small" type="button">되돌리기</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
