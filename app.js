@@ -389,6 +389,7 @@
 
   function renderRoom() {
     var feed = $("#room-feed");
+    var nearBottom = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 80;
     feed.innerHTML = "";
     var visible = state.feed.filter(function (item) { return !state.hidden[item.id]; });
     if (!visible.length) {
@@ -407,7 +408,8 @@
         // 대기 중인 중계는 배지만 남깁니다.
       }
     });
-    feed.scrollTop = feed.scrollHeight;
+    if (nearBottom || state.forceScroll) feed.scrollTop = feed.scrollHeight;
+    state.forceScroll = false;
     updateStatusLine();
   }
 
@@ -469,6 +471,7 @@
       input.value = "";
       autoGrow(input);
       if (data && data.item) state.feed.push(data.item);
+      state.forceScroll = true;
       renderRoom();
       return syncFeed();
     }).catch(function (error) {

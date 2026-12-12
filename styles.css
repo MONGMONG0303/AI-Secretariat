@@ -262,7 +262,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   align-items: flex-start;
   max-width: 100%;
 }
-.msg.me { flex-direction: row-reverse; }
+.msg.me { justify-content: flex-end; }
 
 .avatar {
   flex: 0 0 32px;
@@ -283,7 +283,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .msg.me .msg-body { align-items: flex-end; }
 
 .name-line { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
-.msg.me .name-line { flex-direction: row-reverse; }
 
 .bubble {
   padding: 10px 13px;
