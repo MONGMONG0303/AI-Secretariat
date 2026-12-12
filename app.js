@@ -485,6 +485,10 @@
 
   // ---------- 입력 도우미 ----------
   function autoGrow(textarea) {
+    if (!textarea.value) {
+      textarea.style.height = "";
+      return;
+    }
     textarea.style.height = "auto";
     textarea.style.height = Math.min(textarea.scrollHeight, 120) + "px";
   }
@@ -493,10 +497,10 @@
     var isMeeting = state.mode === "meeting";
     $("#turn-pills").hidden = !isMeeting;
     $("#composer-hint").textContent = isMeeting
-      ? "메타 뮤즈 → 피클AI가 " + state.turns + "턴 동안 번갈아 답해요 (마지막 턴이 끝나면 종료)"
+      ? "메타 뮤즈 → 피클AI · " + state.turns + "턴이 끝나면 종료"
       : "피클AI에게 한 번 물어봐요 · 답이 오면 바로 표시돼요";
     $("#room-input").placeholder = isMeeting
-      ? state.turns + "턴 회의 주제를 적어 주세요 · 예: 연말 정리 계획"
+      ? state.turns + "턴 회의 주제를 적어 주세요"
       : "피클AI에게 한 번 물어보기";
     try { sessionStorage.setItem(KEYS.mode, state.mode); } catch (error) { /* ignore */ }
   }
